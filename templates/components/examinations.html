@@ -1,0 +1,17 @@
+<section class="section section--light">
+  <div class="shell">
+    <div class="section-heading centered" data-reveal>
+      {{ eyebrow('Examination enquiries') }}
+      <h2>A range of X-ray enquiries at home.</h2>
+      <p>X-ray availability depends on the prescribed examination, patient condition and suitability of portable imaging equipment.</p>
+    </div>
+    <div class="xray-grid">
+      {% set exam_icons = ['ribs', 'joint', 'joint', 'skeletal-hand', 'joint', 'bone', 'bone', 'ribs', 'spine', 'clipboard-list'] %}
+      {% for type in xray_types %}
+      <a class="xray-card" href="/book-appointment?type={{ type|urlencode }}#booking-form">
+        {{ icon(exam_icons[loop.index0], 29) }} <strong>{{ type }}</strong> <span>Enquire now {{ direction() }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

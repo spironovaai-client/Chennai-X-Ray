@@ -1,0 +1,16 @@
+<div class="profile split-layout" data-reveal>
+  <div class="profile-art"><img src="/static/svg/professional.svg" alt="Neutral illustration representing radiography" width="460" height="370" loading="lazy"></div>
+  <div>
+    {{ eyebrow('Meet our radiography professional') }}
+    <h2>{{ business.professional }}</h2>
+    <p class="profile-title">Experienced Radiography Professional</p>
+    <p>{{ business.professional }} completed a {{ business.qualification }} in {{ business.qualified_since }} and has {{ business.experience_years }} years of professional experience. He focuses on mobile and home X-rays, helping patients access imaging in familiar surroundings.</p>
+    <ul class="check-list">
+      <li>{{ icon('circle-check', 18) }} Portable digital X-ray</li>
+      <li>{{ icon('circle-check', 18) }} Home-based radiography</li>
+      <li>{{ icon('circle-check', 18) }} Elderly patient support</li>
+      <li>{{ icon('circle-check', 18) }} Bedridden patient imaging</li>
+    </ul>
+    {{ button('/book-appointment','Request an Appointment','calendar-days') }}
+  </div>
+</div>

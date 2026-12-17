@@ -1,0 +1,23 @@
+<section class="section section--booking{% if dedicated %} section--booking-dedicated{% endif %}{% if home_booking %} home-booking{% endif %}" id="book"{% if home_booking %} aria-labelledby="home-booking-title" tabindex="-1"{% endif %}>
+  {% if dedicated %}<div class="shell">{% include 'components/breadcrumbs.html' %}</div>{% endif %}
+  <div class="shell booking-layout">
+    <div class="booking-copy">
+      {% if home_booking %}
+      {{ eyebrow('Appointment requests') }}
+      <h2 id="home-booking-title">Book your home X-ray</h2>
+      <p>Fill in your details, then review and send your message in WhatsApp. We’ll confirm your visit after checking availability.</p>
+      {% elif dedicated %}
+      {{ eyebrow('Appointment requests') }}
+      <h1>Book your home X-ray.</h1>
+      <p>Send an appointment request by WhatsApp. Our team will confirm the examination, location and availability with you.</p>
+      {% else %}
+      {{ eyebrow('Appointment requests') }}
+      <h2>Book your<br>home X-ray.</h2>
+      <p>Fill in the details to prepare an appointment request for our team on WhatsApp.</p>
+      {% endif %}
+      <div class="booking-call"><span class="icon-tile">{{ icon('phone', 23) }}</span><div><small>Prefer to speak with us?</small><a href="{{ business.tel }}">{{ business.phone }}</a></div></div>
+      {% if not home_booking %}<p class="booking-hours">{{ icon('clock', 17) }} Requests accepted 24/7. Visits are subject to confirmation.</p>{% endif %}
+    </div>
+    {% include 'components/booking-form.html' %}
+  </div>
+</section>

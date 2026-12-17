@@ -1,0 +1,30 @@
+{% macro icon(name, size=20, class='') -%}
+<svg class="icon {{ class }}" width="{{ size }}" height="{{ size }}" aria-hidden="true"><use href="/static/svg/icons.svg?v=2#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro direction(name='arrow-right', circle=false) -%}
+<span class="direction-icon direction-icon--{{ name }}{% if circle %} direction-icon--circle{% endif %}" aria-hidden="true">{{ icon(name, 16) }}</span>
+{%- endmacro %}
+
+{% macro button(href, text, symbol='', style='primary', forward=false) -%}
+<a href="{{ href }}" class="button button--{{ style }}">{% if symbol %}{{ icon(symbol) }}{% endif %}<span>{{ text }}</span>{% if forward or (style == 'primary' and symbol not in ['calendar-days', 'phone', 'whatsapp']) %}{{ direction(circle=true) }}{% endif %}</a>
+{%- endmacro %}
+
+{% macro photo_srcset(asset, format, medium=false) -%}
+/static/images/{{ asset }}-576.{{ format }} 576w, {% if medium %}/static/images/{{ asset }}-768.{{ format }} 768w, {% endif %}/static/images/{{ asset }}-1152.{{ format }} 1152w
+{%- endmacro %}
+
+{% macro photo(asset, alt, sizes='(min-width: 992px) 560px, 95vw', eager=false, class='', medium=false) -%}
+<picture class="site-photo {{ class }}">
+  <source type="image/avif" srcset="{{ photo_srcset(asset, 'avif', medium) }}" sizes="{{ sizes }}">
+  <img src="/static/images/{{ asset }}-576.webp" srcset="{{ photo_srcset(asset, 'webp', medium) }}" sizes="{{ sizes }}" width="1152" height="900" alt="{{ alt }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+</picture>
+{%- endmacro %}
+
+{% macro logo(decorative=false) %}
+<img src="/static/images/branding/logo.webp" srcset="/static/images/branding/logo-128.webp 128w, /static/images/branding/logo.webp 192w" sizes="(max-width: 767px) 50px, 62px" alt="{{ '' if decorative else 'Chennai Mobile X-Ray logo' }}" width="64" height="64" class="brand-logo">
+{% endmacro %}
+
+{% macro eyebrow(text) %}
+<p class="eyebrow"><span></span>{{ text }}</p>
+{% endmacro %}

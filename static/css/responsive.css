@@ -1,0 +1,66 @@
+@media(max-width:1120px){
+  .desktop-nav,.nav-book{display:none}
+  .menu-trigger{display:grid}
+}
+@media(max-width:991px){
+  .xray-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+  html{scroll-padding-top:84px}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom, 0px))}
+  .utility__inner,.utility__actions{gap:6px}
+  .utility{font-size:.67rem}
+  .utility__hours,.utility__wa{display:none!important}
+  .utility .icon{width:13px;height:13px}
+  .navigation{min-height:68px}
+  .brand-logo{width:50px;height:50px;border-radius:9px}
+  .brand-wordmark{font-size:.91rem}
+  .brand-wordmark small{font-size:.57rem}
+  .split-layout,.booking-layout,.faq-layout,.final-cta,.area-panel{grid-template-columns:minmax(0,1fr)}
+  .heading-with-action{align-items:flex-start;flex-direction:column}
+  .service-grid,.feature-grid,.patient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service-card,.service-card--featured{grid-column:auto}
+  .xray-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .timeline{grid-template-columns:1fr;gap:12px}
+  .timeline-line{display:none}
+  .timeline article{padding-left:82px;min-height:93px}
+  .timeline article::before{content:"";position:absolute;inset:62px auto -18px 39px;width:2px;background:#c5deef}
+  .timeline article:last-child::before{display:none}
+  .timeline article h3{margin-top:0}
+  .timeline-icon{position:absolute;left:13px;top:13px}
+  .area-panel__content{padding:23px}
+  .area-art{margin-top:-22px}
+  .area-art img{max-width:420px}
+  .area-art>span{bottom:9%}
+  .final-cta .cta-van{width:min(65%,280px);justify-self:center}
+  .floating-wa{width:49px;height:49px;bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .back-to-top{bottom:calc(124px + env(safe-area-inset-bottom,0px));right:17px}
+  .mobile-actions{position:fixed;bottom:0;left:0;right:0;z-index:1015;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:57px;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));background:#fffffff7;border-top:1px solid var(--border);box-shadow:0 -5px 20px #071d4915;backdrop-filter:blur(10px)}
+  .mobile-actions a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;color:var(--premium);text-decoration:none;font-size:.73rem;font-weight:800}
+  .mobile-actions a:nth-child(2){color:var(--wa-dark);border-inline:1px solid var(--border)}
+  .gallery-grid{columns:2}
+}
+@media(max-width:480px){
+  .utility__inner>a:first-child span{max-width:156px;line-height:1.1}
+  .actions{gap:8px}
+  .service-grid,.patient-grid,.feature-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .xray-grid,.field-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field-grid{gap:10px 8px}
+  .field label{font-size:.81rem}
+  .field input,.field select,.field textarea{font-size:16px}
+  .field-grid .field:nth-child(3),.field-grid .field:nth-child(4),.field-grid .field:nth-child(5){grid-column:1/-1}
+  .field-grid .field:nth-child(6){grid-column:1/-1}
+  .check-list{grid-template-columns:minmax(0,1fr)}
+  .footer-grid{gap:11px 18px}
+  .footer-grid>div:first-child,.footer-grid>div:last-child{grid-column:1/-1}
+  .gallery-grid{columns:1}
+  .lightbox-content{padding-inline:12px}
+  .lightbox-prev,.lightbox-next{z-index:1}
+}
+@media(max-width:350px){
+  .utility__inner>a:first-child span{max-width:140px}
+  .field-grid,.area-form{grid-template-columns:minmax(0,1fr)}
+  .area-panel__content{padding:18px}
+}

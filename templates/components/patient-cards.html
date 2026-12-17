@@ -1,0 +1,9 @@
+<div class="patient-grid">
+  {% for id, title, detail, image in care %}
+    <article class="patient-card" id="{{ id }}" data-reveal>
+      {{ photo(image, image_alts[image], '(min-width: 992px) 390px, 95vw') }}
+      <div><h3>{{ title }}</h3><p>{{ detail }}</p><a class="text-link" href="/book-appointment{% if id in ['elderly','bedridden','post-surgery','home-nursing'] %}?service={{ (services[2 if id == 'elderly' else 3 if id == 'bedridden' else 4 if id == 'post-surgery' else 5].title)|urlencode }}{% endif %}#booking-form" aria-label="Enquire now about imaging for {{ title|lower }}">Enquire now {{ direction() }}</a></div>
+    </article>
+  {% endfor %}
+</div>
+<p class="section-note">Patient-care images are illustrative.</p>

@@ -1,0 +1,8 @@
+<div class="faq-list">
+  {% for question, answer in questions %}
+  <details class="faq-item">
+    <summary><span>{{ question }}</span>{{ direction('chevron-down', circle=true) }}</summary>
+    <div class="faq-answer"><p>{{ answer }}</p></div>
+  </details>
+  {% endfor %}
+</div>

@@ -1,0 +1,20 @@
+{
+  "name": "chennai-mobile-x-ray",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import --no-source-map --style=compressed static/css/bootstrap.scss static/vendor/bootstrap.min.css && lightningcss --bundle --minify static/css/site.css -o static/css/site.min.css && lightningcss --minify static/css/home.css -o static/css/home.min.css && terser static/js/main.js static/js/booking.js static/js/gallery.js --compress --mangle -o static/js/site.min.js && terser static/js/animations.js --compress --mangle -o static/js/animations.min.js && terser static/js/home-intro.js --compress --mangle -o static/js/home-intro.min.js",
+    "build:cloudflare": "python3 -m venv .venv-cloudflare && .venv-cloudflare/bin/python -m pip install -r requirements.txt && npm run build && .venv-cloudflare/bin/python -m scripts.export_static",
+    "test": "playwright test",
+    "render:intro": "node scripts/render-home-intro.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@playwright/test": "^1.58.2",
+    "bootstrap": "5.3.8",
+    "lightningcss-cli": "^1.0.0-alpha.72",
+    "sass": "1.109.0",
+    "terser": "^5.46.1",
+    "wrangler": "4.175.0"
+  }
+}

@@ -1,0 +1,33 @@
+<section class="home-section home-coverage" id="service-areas" aria-labelledby="coverage-title" tabindex="-1">
+  <div class="shell">
+    <div class="home-coverage__panel">
+      <div class="home-coverage__copy">
+        {{ eyebrow('Areas we cover') }}
+        <h2 id="coverage-title">Check availability in your area</h2>
+        <p>Choose your area and add a pincode if you know it. We’ll check whether we can arrange a visit.</p>
+        <form class="home-coverage-form" method="post" data-area-form data-whatsapp="{{ business.wa_base }}" data-business="{{ business.name }}">
+          <fieldset>
+            <legend>Choose a service area</legend>
+            <div class="home-area-options">
+              {% for area in areas %}
+                <label><input type="radio" name="area" value="{{ area }}" required> <span>{{ area }}</span></label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <div class="home-coverage__submit">
+            <div class="field">
+              <label for="coverage-pincode">Pincode <span>(optional)</span></label>
+              <input id="coverage-pincode" name="pincode" class="form-control" type="text" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" title="Enter a valid 6-digit Indian pincode" placeholder="6-digit pincode">
+            </div>
+            <button type="submit" class="button button--primary" disabled>{{ icon('whatsapp', 21) }} <span>Check on WhatsApp</span></button>
+          </div>
+          <noscript><p><a href="{{ whatsapp() }}">Check availability on WhatsApp</a></p></noscript>
+        </form>
+      </div>
+      <div class="home-coverage__art" aria-hidden="true">
+        <img src="/static/svg/chennai.svg" width="550" height="425" loading="lazy" alt="">
+        <span class="home-coverage__label">{{ icon('map-pin', 18) }} Chennai, Tamil Nadu</span>
+      </div>
+    </div>
+  </div>
+</section>

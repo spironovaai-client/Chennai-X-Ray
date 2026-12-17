@@ -1,0 +1,8 @@
+<dialog class="home-intro" aria-label="Welcome to {{ business.name }}" data-home-intro data-intro-base="/static/video/home-intro">
+  <video class="home-intro__video" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+  <div class="home-intro__controls">
+    <button class="home-intro__skip" type="button" autofocus>
+      <span>Skip intro</span>{{ direction(circle=true) }}
+    </button>
+  </div>
+</dialog>

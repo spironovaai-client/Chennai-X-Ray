@@ -1,0 +1,16 @@
+@font-face{font-family:Manrope;src:url('/static/fonts/manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url('/static/fonts/plus-jakarta-sans.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:"Noto Sans Tamil";src:url('/static/fonts/noto-sans-tamil.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --navy:#071d49;--premium:#0b2d60;--medical:#006db5;--bright:#009de0;--cyan:#36c5f0;--ice:#eaf7ff;
+  --white:#fff;--light:#f5f9fc;--text:#10243d;--muted:#4a627a;--secondary:#5c7085;--wa:#25d366;
+  --wa-dark:#08452a;--border:#dce8f1;--input-border:#8ca6bb;--pale:#bdd6ec;--danger:#a92831;
+  --dark:#04152f;--hero-tint:#e4f5ff;--focus:#0077bf;
+  --brand-gradient:linear-gradient(135deg,var(--navy) 0%,var(--medical) 60%,var(--cyan) 100%);
+  --light-gradient:linear-gradient(135deg,var(--white),var(--ice) 50%,#dceeff);
+  --dark-gradient:linear-gradient(145deg,var(--dark) 0%,var(--premium) 65%,var(--medical) 100%);
+  --font-body:Manrope,Arial,sans-serif;--font-head:"Plus Jakarta Sans",Manrope,Arial,sans-serif;--font-tamil:"Noto Sans Tamil",sans-serif;
+  --radius-sm:10px;--radius-md:16px;--radius-lg:24px;--radius-xl:32px;
+  --shadow-sm:0 6px 22px #0b2d600a;--shadow-md:0 14px 42px #0b2d6015;--shadow-lg:0 22px 62px #0b2d6023;
+  --gutter:clamp(16px,4.15vw,68px);--section-pad:clamp(55px,7vw,108px);--wide:1280px;--gap:clamp(16px,2vw,27px);
+}

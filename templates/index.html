@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import photo_srcset %}
+{% set hero_asset = 'hero/doorstep-visit' %}
+{% set hero_sizes = '(min-width: 1460px) 614px, (min-width: 900px) 46vw, (min-width: 690px) 620px, 94vw' %}
+
+{% block page_head %}
+<link rel="preload" as="image" type="image/avif" imagesrcset="{{ photo_srcset(hero_asset, 'avif', medium=true) }}" imagesizes="{{ hero_sizes }}" fetchpriority="high">
+<link rel="stylesheet" href="/static/css/home.min.css?v=3">
+<script defer src="/static/js/home-intro.min.js?v=3"></script>
+{% endblock %}
+
+{% block page_overlays %}
+{% include "components/home-intro.html" %}
+{% endblock %}
+
+{% block content %}
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="shell hero-layout">
+    <div class="hero-copy">
+      <p class="home-location hero-reveal">{{ icon('map-pin', 17) }} Home X-ray service in Chennai</p>
+      <h1 id="home-title"><span class="hero-title-main">Digital X-rays.</span><span class="gradient-text" data-split>Right at home.</span></h1>
+      <p class="hero-description hero-reveal">Arrange a digital X-ray at home in Chennai. Our radiography professional brings portable equipment to you or your loved one.</p>
+      <p class="tamil hero-reveal" lang="ta">உங்கள் வீட்டிலேயே டிஜிட்டல் எக்ஸ்-ரே சேவை!</p>
+      <div class="actions hero-reveal">
+        <a class="button button--primary home-book-cta" href="#book">{{ icon('calendar-days') }} <span>Book a home <span class="home-keep-together">X-ray</span></span>{{ direction(circle=true) }}</a>
+        <a class="button button--outline" href="{{ business.tel }}">{{ icon('phone') }} <span>Call <span class="home-keep-together">{{ business.short_phone }}</span></span></a>
+      </div>
+      <p class="hero-availability hero-reveal">{{ icon('clock', 16) }} 24/7 requests. Visits by appointment.</p>
+    </div>
+
+    <figure class="hero-visual">
+      <div class="hero-photo-shell">
+        {{ photo(hero_asset, 'Illustration of a radiography professional with portable equipment visiting an older woman at home', hero_sizes, eager=true, class='hero-photo', medium=true) }}
+        <svg class="home-hero-frame" viewBox="0 0 112 74" aria-hidden="true">
+          <path d="M1 24V1h25m61 0h24v23m0 26v23H87m-61 0H1V50"/>
+          <path class="home-hero-frame__pulse" pathLength="100" d="M16 37h21l7-7 8 16 12-24 9 15h23"/>
+        </svg>
+      </div>
+      <a href="#service-areas" class="home-hero-link">
+        <span class="icon-tile">{{ icon('map-pin', 22) }}</span>
+        <span><strong>Check your area</strong><small>Home visits across Chennai</small></span>
+        {{ direction(circle=true) }}
+      </a>
+      <figcaption class="image-credit">Illustrative image</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="home-highlights" aria-label="Service highlights">
+  <div class="shell">
+    <ul class="home-highlights__rail" data-home-stagger>
+      {% for symbol, top, label in [
+        ('badge-check', business.experience_years ~ ' years', 'Professional experience'),
+        ('shield-check', 'Since ' ~ business.qualified_since, 'Qualified in radiography'),
+        ('scan-line', 'Digital imaging', 'Portable equipment'),
+        ('clock', '24/7', 'Service requests')
+      ] %}
+        <li>
+          <span class="home-highlight-icon">{{ icon(symbol, 23) }}</span>
+          <span><strong>{{ top }}</strong><small>{{ label }}</small></span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<nav class="home-jumpnav" aria-label="On this page" data-home-nav>
+  <div class="shell">
+    <a href="#services">{{ icon('scan-line', 17) }} <span>Services</span></a>
+    <a href="#how-it-works">{{ icon('clipboard-list', 17) }} <span>How it works</span></a>
+    <a href="#service-areas">{{ icon('map-pin', 17) }} <span>Areas we cover</span></a>
+    <a class="home-jumpnav__booking" href="#book">{{ icon('calendar-days', 17) }} <span>Booking</span></a>
+    <a href="#questions">{{ icon('message-circle', 17) }} <span>FAQs</span></a>
+  </div>
+</nav>
+
+{% include 'components/home-services.html' %}
+
+<section class="home-section home-process" id="how-it-works" aria-labelledby="process-title" tabindex="-1">
+  <div class="shell">
+    <div class="home-process__panel">
+      <div class="home-section-heading" data-reveal>
+        {{ eyebrow('What to expect') }}
+        <h2 id="process-title">Your home X-ray in four steps</h2>
+        <p>We’ll confirm whether the examination is suitable for a home visit and agree how to share your images or report.</p>
+      </div>
+      {% include 'components/timeline.html' %}
+      {{ button('#book', 'Request an appointment', 'calendar-days', 'white', forward=true) }}
+    </div>
+  </div>
+</section>
+
+<section class="home-section home-care" id="patient-support" aria-labelledby="care-title">
+  <div class="shell home-care__layout">
+    <figure class="home-care__figure" data-reveal>
+      {{ photo('services/family-care', image_alts['services/family-care'], '(min-width: 1160px) 550px, (min-width: 900px) 44vw, 94vw') }}
+      <figcaption>Illustrative image</figcaption>
+    </figure>
+    <div class="home-care__copy" data-reveal>
+      {{ eyebrow('Patient care') }}
+      <h2 id="care-title">When getting to a clinic is difficult</h2>
+      <p>A home X-ray can help older adults, people with limited mobility and patients recovering from surgery. A family member or caregiver can help arrange the visit.</p>
+      <ul class="home-care__links">
+        {% for id, label, detail, image in care %}
+          <li><a href="/patient-care#{{ id }}">{{ icon('circle-check', 17) }} <span>{{ label }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <div class="home-professional">
+        <img src="/static/svg/professional.svg" width="62" height="62" loading="lazy" alt="">
+        <div><strong>{{ business.professional }}</strong><span>Radiography professional · Qualified in {{ business.qualified_since }}</span></div>
+        <a href="/about" class="text-link">Meet {{ business.professional }} {{ direction() }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'components/home-coverage.html' %}
+
+{% set home_booking = true %}
+{% include 'components/booking-section.html' %}
+
+<section class="home-section home-questions" id="questions" aria-labelledby="questions-title" tabindex="-1">
+  <div class="shell faq-layout">
+    <div data-reveal>
+      {{ eyebrow('Before you book') }}
+      <h2 id="questions-title">Common questions about home X-rays</h2>
+      <p>Ask us about the examination, what it costs or how we deliver your images.</p>
+      <a href="/faq" class="text-link">View all FAQs {{ direction() }}</a>
+    </div>
+    {% set questions = [faq[0], faq[3], faq[6], faq[5], faq[7]] %}
+    {% include 'components/faq-list.html' %}
+  </div>
+</section>
+
+{% if testimonials|selectattr('verified')|list %}
+<section class="home-section section--light">
+  <div class="shell">
+    {{ eyebrow('Patient feedback') }}<h2>What patients say</h2>
+    <div class="feature-grid">{% for review in testimonials if review.verified %}
+      <figure class="feature-card"><blockquote>{{ review.quote }}</blockquote><figcaption>{{ review.display_name }}</figcaption></figure>
+    {% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="home-section home-closing">
+  <div class="shell">
+    <div class="home-closing__panel">
+      <div>
+        <h2>Arrange a home X-ray for someone you care for</h2>
+        <p class="tamil" lang="ta">மருத்துவமனைக்கு செல்ல சிரமமா? உங்கள் வீட்டிற்கே எக்ஸ்-ரே சேவை!</p>
+        <div class="actions">
+          {{ button('#book', 'Book a home X-ray', 'calendar-days', 'white', forward=true) }}
+          {{ button(business.tel, 'Call ' ~ business.short_phone, 'phone', 'inverse') }}
+        </div>
+      </div>
+      <img src="/static/svg/mobile-van.svg" width="420" height="240" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+{% endblock %}

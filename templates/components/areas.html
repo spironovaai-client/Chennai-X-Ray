@@ -1,0 +1,25 @@
+<div class="area-panel">
+  <div class="area-panel__content">
+    {{ eyebrow('Chennai service areas') }}
+    <h2>Professional home X-rays across Chennai.</h2>
+    <p>Share your locality or pincode and we’ll check whether a visit can be arranged.</p>
+    <div class="area-chips">
+      {% for area in areas[:-1] %}<a href="{{ whatsapp('Hello ' ~ business.name ~ ', I would like to check home X-ray service availability in ' ~ area ~ '. Please share the details.') }}">{{ icon('map-pin', 16) }} {{ area }}</a>{% endfor %}
+    </div>
+    <form class="area-form" method="post" data-area-form data-whatsapp="{{ business.wa_base }}" data-business="{{ business.name }}">
+      <div class="field"><label for="coverage-area">Select your area</label>
+        <select id="coverage-area" name="area" class="form-select" required>
+          <option value="">Choose an area</option>
+          {% for area in areas %}<option>{{ area }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field"><label for="coverage-pincode">Pincode (optional)</label><input id="coverage-pincode" name="pincode" class="form-control" type="text" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" title="Enter a valid 6-digit Indian pincode" placeholder="6-digit pincode"></div>
+      <button type="submit" class="button button--primary" disabled>{{ icon('whatsapp') }} <span>Check Service Availability</span></button>
+      <noscript><p><a href="{{ whatsapp() }}">Check availability on WhatsApp</a></p></noscript>
+    </form>
+  </div>
+  <div class="area-art">
+    <img src="/static/svg/chennai.svg" width="550" height="425" alt="Decorative Chennai skyline with location markers" loading="lazy">
+    <span>{{ icon('map-pin', 19) }} Chennai, Tamil Nadu</span>
+  </div>
+</div>

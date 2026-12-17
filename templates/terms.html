@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'Terms and conditions.' %}
+{% set intro = 'What to expect when requesting a home X-ray appointment.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell prose">
+  <h2>Appointment requests</h2><p>Phone and WhatsApp enquiries can be made at any time. Our team confirms visit timing and availability after discussing your requirements. A prepared WhatsApp message is an appointment request.</p>
+  <h2>Examination suitability and charges</h2><p>Home imaging depends on the examination, patient condition, service location and suitability of the portable equipment and setting. Ask for a quotation and discuss changes or cancellations with the team before the visit.</p>
+  <h2>Images and reports</h2><p>Available digital images or reports and delivery arrangements depend on the requested service. We will discuss delivery during appointment confirmation.</p>
+  <h2>Medical information and emergencies</h2><p>{{ disclaimer }}</p><p>Seek immediate emergency medical care in a medical emergency.</p>
+  <h2>Contact</h2><p>For appointment changes or questions, call <a href="{{ business.tel }}">{{ business.phone }}</a>.</p>
+  {{ button('/book-appointment','Request a Home X-Ray','calendar-days','outline') }}
+</div></section>
+{% endblock %}

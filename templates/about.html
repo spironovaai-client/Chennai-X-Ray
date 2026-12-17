@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'Bringing professional diagnostics closer to you.' %}
+{% set intro = 'Chennai Mobile X-Ray brings portable digital imaging to suitable home settings across Chennai.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell split-layout">
+  <figure class="media-figure">{{ photo('services/family-care', image_alts['services/family-care']) }}<figcaption>Illustrative image</figcaption></figure>
+  <div>{{ eyebrow(business.secondary_tagline) }}<h2>Quality healthcare at your home.</h2><p>Travelling to a hospital or diagnostic centre can be challenging for elderly patients, bedridden individuals and people recovering from surgery. Our mission is to make imaging more accessible by bringing suitable portable examinations directly to patients.</p><p>We discuss the requested examination, location and the needs of the patient before confirming a visit. Families can contact us by phone or WhatsApp.</p>{{ button('/patient-care','Explore Patient Care',style='outline',forward=true) }}</div>
+</div></section>
+<section class="section section--light"><div class="shell">{% include 'components/profile.html' %}</div></section>
+{% include 'components/final-cta.html' %}
+{% endblock %}

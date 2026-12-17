@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'This page could not be found.' %}
+{% set intro = 'You can return home, browse our services or request a home X-ray appointment.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell actions">{{ button('/','Back to Home','house','outline') }}{{ button('/services','Browse Services',style='outline',forward=true) }}{{ button('/book-appointment','Book an X-Ray','calendar-days') }}</div></section>
+{% endblock %}

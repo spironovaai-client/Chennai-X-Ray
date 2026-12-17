@@ -1,0 +1,10 @@
+[
+  {"id":"home-x-ray","title":"Digital X-Ray at Home","description":"Professional digital X-ray imaging at your doorstep, helping patients avoid unnecessary travel to diagnostic centres.","icon":"house","path":"/services/home-x-ray","image":"hero/home-visit"},
+  {"id":"portable-digital-x-ray","title":"Portable Digital X-Ray","description":"Portable equipment for suitable examinations in the comfort of a home or care setting.","icon":"scan-line","path":"/services/portable-digital-x-ray","image":"equipment/portable-imaging"},
+  {"id":"elderly","title":"Elderly Patient X-Ray","description":"Home imaging for older adults who find travelling difficult or uncomfortable.","icon":"heart-handshake","path":"/patient-care#elderly"},
+  {"id":"bedridden","title":"Bedridden Patient X-Ray","description":"Doorstep imaging enquiries for patients who are unable to travel comfortably.","icon":"bed-double","path":"/patient-care#bedridden"},
+  {"id":"post-surgery","title":"Post-Surgery X-Ray","description":"Ask about prescribed follow-up imaging at home during recovery.","icon":"bandage","path":"/patient-care#post-surgery"},
+  {"id":"home-nursing","title":"Home Nursing Patient X-Ray","description":"Portable imaging support for patients receiving home nursing or long-term care.","icon":"hand-heart","path":"/patient-care#home-nursing"},
+  {"id":"digital-reports","title":"Digital Images & Reports","description":"Discuss available digital delivery options with our team during confirmation.","icon":"file-text","path":"/services#digital-delivery"},
+  {"id":"urgent","title":"Urgent Home X-Ray Requests","description":"Call to check the earliest availability for a home visit.","icon":"clock","path":"/services#urgent-requests"}
+]

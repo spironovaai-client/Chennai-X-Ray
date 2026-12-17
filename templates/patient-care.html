@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'Home X-rays for patients and families.' %}
+{% set intro = 'When travel is difficult, a home imaging appointment can make a prescribed X-ray more convenient.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell">
+  <div class="section-heading">{{ eyebrow('Who can benefit') }}<h2>Support for different stages of care.</h2></div>
+  {% include 'components/patient-cards.html' %}
+</div></section>
+<section class="section section--light"><div class="shell prose">
+  <h2>Help us prepare for your visit.</h2>
+  <p>A family member or caregiver can make the appointment request. Let us know the examination requested, the service locality and whether there are any access or positioning needs to discuss.</p>
+  <p>Our radiography professional will guide you through the visit after the team confirms that the examination and location are suitable. For urgent medical emergencies, seek immediate emergency medical care.</p>
+  {{ button('/book-appointment','Arrange an X-Ray for Your Loved One','calendar-days') }}
+</div></section>
+{% include 'components/final-cta.html' %}
+{% endblock %}

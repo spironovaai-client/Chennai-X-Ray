@@ -1,0 +1,56 @@
+{% set nav = [('/', 'Home'), ('/about','About Us'), ('/services','Services'), ('/patient-care','Patient Care'), ('/service-areas','Service Areas'), ('/gallery','Gallery'), ('/contact','Contact')] %}
+<div class="utility">
+  <div class="shell utility__inner">
+    <a href="/service-areas">{{ icon('map-pin', 15) }} <span>Serving Chennai and surrounding areas</span></a>
+    <div class="utility__actions">
+      <span class="utility__hours">{{ icon('clock', 15) }} 24/7 Service Requests</span>
+      <a href="{{ business.tel }}" class="utility__phone">{{ icon('phone', 15) }} <span>{{ business.phone }}</span></a>
+      <a class="utility__wa" href="{{ whatsapp() }}" aria-label="Chat on WhatsApp">{{ icon('whatsapp', 17) }}</a>
+    </div>
+  </div>
+</div>
+<header class="site-header">
+  <div class="shell navigation">
+    <a class="brand" href="/?intro=1">
+      {{ logo(true) }}
+      <span class="brand-wordmark">Chennai Mobile <b>X-Ray</b><small>{{ business.tagline }}</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {% for url, text in nav %}
+        {% if url == '/services' %}
+          <div class="dropdown nav-dropdown {% if path.startswith('/services') %}is-active{% endif %}">
+            <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">{{ text }} {{ direction('chevron-down') }}</button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/services" {% if path == '/services' %}aria-current="page"{% endif %}>Explore all services</a></li>
+              {% for item in services[:2] %}
+              <li><a class="dropdown-item" href="{{ item.path }}" {% if path == item.path %}aria-current="page"{% endif %}>{{ icon(item.icon, 18) }} {{ item.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% else %}
+          <a class="nav-link" href="{{ url }}" {% if path == url %}aria-current="page"{% endif %}>{{ text }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <div class="nav-book">{{ button('/book-appointment', 'Book an X-Ray', 'calendar-days') }}</div>
+    <button class="menu-trigger" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobile-navigation" aria-controls="mobile-navigation" aria-label="Open navigation" aria-expanded="false">{{ icon('menu', 25) }}</button>
+  </div>
+</header>
+<div class="offcanvas offcanvas-end" id="mobile-navigation" tabindex="-1" aria-labelledby="mobile-title">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title" id="mobile-title">{{ business.name }}</h2>
+    <button type="button" class="offcanvas-close" data-bs-dismiss="offcanvas" aria-label="Close navigation">{{ icon('x', 26) }}</button>
+  </div>
+  <div class="offcanvas-body" data-lenis-prevent>
+    <nav aria-label="Mobile navigation">
+      {% for url, text in nav %}
+        <a href="{{ url }}" {% if path == url %}aria-current="page"{% endif %}>{{ text }}</a>
+        {% if url == '/services' %}
+          {% for item in services[:2] %}<a class="mobile-subnav" href="{{ item.path }}" {% if path == item.path %}aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+        {% endif %}
+      {% endfor %}
+      <a href="/faq" {% if path == '/faq' %}aria-current="page"{% endif %}>FAQs</a>
+    </nav>
+    {{ button('/book-appointment', 'Book an X-Ray','calendar-days') }}
+  </div>
+</div>

@@ -1,0 +1,30 @@
+{% set steps = [
+    ('calendar-days','Request a visit','Call us or send an appointment request on WhatsApp.'),
+    ('message-circle','Confirm the details','We discuss the examination, address and availability with you.'),
+    ('house','Have your X-ray at home','A radiography professional visits with suitable portable equipment.'),
+    ('file-text','Get your images or report','We send them using the delivery method agreed with you.')
+  ] %}
+{% if path == '/' %}
+<div class="home-steps-wrap" data-home-progress>
+<ol class="home-steps" data-home-stagger>
+  {% for symbol, label, detail in steps %}
+    <li class="home-step">
+      <span class="home-step__icon">{{ icon(symbol, 24) }}<span class="home-step__number" aria-hidden="true">{{ loop.index }}</span></span>
+      <h3>{{ label }}</h3>
+      <p>{{ detail }}</p>
+    </li>
+  {% endfor %}
+</ol>
+<div class="home-steps__track" aria-hidden="true"><span></span></div>
+</div>
+{% else %}
+<div class="timeline" data-timeline>
+  <svg class="timeline-line" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><path class="timeline-track" d="M0 5h1000"/><path class="timeline-progress" pathLength="1" d="M0 5h1000"/></svg>
+  {% for symbol, label, detail in steps %}
+    <article data-reveal>
+      <div class="timeline-icon">{{ icon(symbol, 25) }}<span>{{ loop.index }}</span></div>
+      <h3>{{ label }}</h3><p>{{ detail }}</p>
+    </article>
+  {% endfor %}
+</div>
+{% endif %}

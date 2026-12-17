@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'Home radiography in pictures.' %}
+{% set intro = 'Illustrative home-care and equipment imagery, alongside the original Chennai Mobile X-Ray branding.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell" data-gallery>
+  <div class="gallery-filter" role="group" aria-label="Filter gallery" hidden>
+  {% for id, text in [('all','All images'),('portable','Portable equipment'),('home','Home X-rays'),('digital','Digital imaging'),('care','Patient care'),('mobile','Mobile services')] %}<button type="button" class="filter-button" data-filter="{{ id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ text }}</button>{% endfor %}
+  </div>
+  <div class="gallery-grid">
+    {% for category, title, asset, alt in gallery %}
+    <figure class="gallery-card" data-category="{{ category }}">
+      <a href="{{ ('/static/' ~ asset if asset.endswith('.svg') else '/static/images/' ~ asset ~ '-1152.webp') if asset else '/static/images/branding/logo.png' }}" data-caption="{{ title }}" aria-label="Open image of {{ title }}">
+        {% if asset and asset.endswith('.svg') %}<img src="/static/{{ asset }}" width="1152" height="900" loading="lazy" alt="{{ alt }}">
+        {% elif asset %}{{ photo(asset, alt, '(min-width: 992px) 395px, 95vw') }}
+        {% else %}<img src="/static/images/branding/logo.png" width="1254" height="1254" loading="lazy" alt="{{ alt }}">{% endif %}
+        <span class="gallery-zoom">{{ icon('maximize', 19) }}</span>
+      </a>
+      <figcaption>{{ title }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <dialog class="lightbox" data-lenis-prevent aria-labelledby="lightbox-caption">
+    <div class="lightbox-content">
+      <button class="lightbox-close" type="button" aria-label="Close image" autofocus>{{ icon('x', 24) }}</button>
+      <button class="lightbox-prev" type="button" aria-label="Previous image">{{ direction('arrow-left') }}</button>
+      <img alt="">
+      <button class="lightbox-next" type="button" aria-label="Next image">{{ direction() }}</button>
+      <p id="lightbox-caption" aria-live="polite"></p>
+    </div>
+  </dialog>
+</div></section>
+{% include 'components/final-cta.html' %}
+{% endblock %}

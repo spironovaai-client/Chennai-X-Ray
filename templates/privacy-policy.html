@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'Privacy policy.' %}
+{% set intro = 'How the website handles home X-ray appointment enquiries.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell prose">
+  <h2>Information in the booking form</h2><p>The booking form uses your name, mobile number, preferred service and locality to prepare a message in your browser. You can also include a pincode, date, time, X-ray type and short message. Please keep prescriptions, medical records and detailed medical history out of the form.</p>
+  <h2>When you use WhatsApp</h2><p>Choosing the WhatsApp button opens a link with your prepared message. WhatsApp is a third-party platform and its privacy policies apply to your use. Review the information before sending it to us. We use the details you share to respond to your request and coordinate an appointment where possible.</p>
+  <h2>Website storage and analytics</h2><p>The booking form prepares your message on your device. It does not send your entries to the site server, use local storage for them or report them to analytics. Hosting infrastructure may record basic request information to operate and secure the site.</p>
+  <p>When enabled, Cloudflare Web Analytics is used to measure visits, page views and page performance. <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">How Cloudflare collects these metrics</a>.</p>
+  <h2>Questions about your information</h2><p>Call <a href="{{ business.tel }}">{{ business.phone }}</a> to ask about the information you shared or request a correction.</p>
+  {{ button('/book-appointment','Request a Home X-Ray','calendar-days','outline') }}
+</div></section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'Frequently asked questions.' %}
+{% set intro = 'Find out how home X-ray appointments work, what affects availability and how to request a visit.' %}
+{% include 'components/page-intro.html' %}
+<section class="section">
+<div class="shell faq-layout">
+  <aside>{{ eyebrow('Talk to our team') }}<h2>Need help with your request?</h2><p>We can discuss your locality, the requested examination, pricing and appointment availability.</p><div class="actions">{{ button(business.tel, business.phone,'phone','outline') }}{{ button(whatsapp(),'WhatsApp','whatsapp','whatsapp') }}</div></aside>
+  {% set questions = faq %}{% include 'components/faq-list.html' %}
+</div>
+</section>
+{% include 'components/final-cta.html' %}
+{% endblock %}

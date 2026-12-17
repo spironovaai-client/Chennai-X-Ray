@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'Professional X-ray services at home.' %}
+{% set intro = 'Explore portable digital imaging and patient-focused home X-ray services in Chennai.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell">
+  <div class="section-heading">{{ eyebrow('Our services') }}<h2>Find the right service for your enquiry.</h2></div>
+  <div class="service-grid">{% for service in services %}{% include 'components/service-card.html' %}{% endfor %}</div>
+</div></section>
+{% include 'components/examinations.html' %}
+<section class="section"><div class="shell feature-grid feature-grid--two">
+  <article class="feature-card" id="digital-delivery">{{ icon('file-text',26) }}<h2>Digital images and reports</h2><p>Ask about digital delivery when you request your examination. Our team will explain the available image and report options and agree on a delivery method with you.</p>{{ button(whatsapp('Hello ' ~ business.name ~ ', how are digital images or reports delivered?'),'Ask About Delivery','whatsapp','outline') }}</article>
+  <article class="feature-card" id="urgent-requests">{{ icon('clock',26) }}<h2>Urgent home X-ray requests</h2><p>Call to check the earliest available visit. For a medical emergency, seek immediate emergency medical care.</p>{{ button(business.tel,'Check Availability by Phone','phone','outline') }}</article>
+</div></section>
+{% include 'components/final-cta.html' %}
+{% endblock %}

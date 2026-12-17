@@ -1,0 +1,11 @@
+.venv/
+.venv-cloudflare/
+.wrangler/
+dist/
+.env
+__pycache__/
+.pytest_cache/
+.DS_Store
+node_modules/
+test-results/
+playwright-report/

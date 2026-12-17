@@ -1,0 +1,5 @@
+<nav class="mobile-actions" aria-label="Quick actions">
+  <a href="{{ business.tel }}">{{ icon('phone', 19) }} Call Now</a>
+  <a href="{{ business.wa_base }}">{{ icon('whatsapp', 20) }} WhatsApp</a>
+  <a href="{{ '#book' if path == '/' else '/book-appointment' }}">{{ icon('calendar-days', 19) }} Book X-Ray</a>
+</nav>

@@ -1,0 +1,66 @@
+{% macro field(id, label, type='text', placeholder='', autocomplete='', required=false, options=none, selected='', max=none, mode='', list='') %}
+<div class="field">
+  <label for="{{ id }}">{{ label }}{% if required %}<span class="required" aria-hidden="true"> *</span>{% endif %}</label>
+  {% if options %}
+  <select id="{{ id }}" name="{{ id }}" class="form-select" {% if required %}required{% endif %} aria-describedby="{{ id }}-error">
+    <option value="">{{ placeholder }}</option>
+    {% for option in options %}<option value="{{ option }}" {% if selected == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+  </select>
+  {% else %}
+  <input class="form-control" id="{{ id }}" name="{{ id }}" type="{{ type }}" value="{{ selected }}" {% if placeholder %}placeholder="{{ placeholder }}"{% endif %} {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %} {% if max %}maxlength="{{ max }}"{% endif %} {% if mode %}inputmode="{{ mode }}"{% endif %} {% if list %}list="{{ list }}"{% endif %} {% if type == 'date' and today %}min="{{ today }}"{% endif %} {% if required %}required{% endif %} aria-describedby="{{ id }}-error">
+  {% endif %}
+  <span class="field-error" id="{{ id }}-error"></span>
+</div>
+{% endmacro %}
+{% macro message_field() %}
+<div class="field message-field">
+  <label for="message">Additional Message</label>
+  <textarea class="form-control" id="message" name="message" rows="3" maxlength="350" placeholder="Add practical details about your request" aria-describedby="privacy-note"></textarea>
+</div>
+{% endmacro %}
+
+{% set fields = [
+  {'id': 'customer-name', 'label': 'Your Name', 'placeholder': 'Full name', 'autocomplete': 'name', 'required': true, 'max': 100},
+  {'id': 'mobile', 'label': 'Mobile Number', 'type': 'tel', 'placeholder': '+91 or 10-digit mobile number', 'autocomplete': 'tel', 'required': true, 'max': 18, 'mode': 'tel'},
+  {'id': 'preferred-service', 'label': 'Preferred Service', 'placeholder': 'Select a service', 'required': true, 'options': book_services, 'selected': prefill.service},
+  {'id': 'xray-type', 'label': 'X-Ray Type', 'placeholder': 'Choose or enter type', 'selected': prefill.type, 'max': 80, 'list': 'xray-options'},
+  {'id': 'area', 'label': 'Service Area', 'placeholder': 'Choose or enter your locality', 'autocomplete': 'address-level3', 'required': true, 'selected': prefill.area, 'max': 100, 'list': 'booking-areas'},
+  {'id': 'pincode', 'label': 'Pincode', 'placeholder': '6-digit pincode', 'autocomplete': 'postal-code', 'max': 6, 'mode': 'numeric'},
+  {'id': 'appointment-date', 'label': 'Preferred Appointment Date', 'type': 'date'},
+  {'id': 'appointment-time', 'label': 'Preferred Time', 'placeholder': 'Select a time', 'options': ['As Soon as Available','Morning','Afternoon','Evening','Night']}
+] %}
+<div class="booking-card" id="booking-form">
+  <form method="post" data-booking data-whatsapp="{{ business.wa_base }}" data-business="{{ business.name }}" novalidate>
+    <p class="form-key">Fields marked <span class="required">*</span> are required.</p>
+    <div class="field-grid">
+      {% for properties in fields if not home_booking or properties.required %}
+        {{ field(**properties) }}
+      {% endfor %}
+    </div>
+    <datalist id="xray-options">{% for type in xray_types %}<option value="{{ type }}">{% endfor %}</datalist>
+    <datalist id="booking-areas">{% for item in areas %}<option value="{{ item }}">{% endfor %}</datalist>
+    {% if home_booking %}
+    <details class="booking-extras"{% if prefill.type %} open{% endif %}>
+      <summary><span>Add appointment details (optional)</span>{{ direction('chevron-down', circle=true) }}</summary>
+      <div class="booking-extras__fields">
+        <div class="field-grid">
+          {% for properties in fields if not properties.required %}
+            {{ field(**properties) }}
+          {% endfor %}
+        </div>
+        {{ message_field() }}
+      </div>
+    </details>
+    {% else %}
+      {{ message_field() }}
+    {% endif %}
+    <p class="form-note" id="privacy-note">{{ icon('lock-keyhole', 19) }}<span>Please avoid including medical records, prescriptions, detailed medical history or sensitive patient information in this form. Our team will guide you if additional information is required. <a href="/privacy-policy">Privacy policy</a></span></p>
+    <div class="consent-field">
+      <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"><span>I agree to share these details with {{ business.name }} through WhatsApp for the purpose of responding to my appointment request. <span class="required" aria-hidden="true">*</span></span></label>
+      <span class="field-error" id="consent-error"></span>
+    </div>
+    <button class="button button--whatsapp" type="submit" disabled>{{ icon('whatsapp', 22) }} <span>Send Appointment Request via WhatsApp</span></button>
+    <div class="form-result" role="status" hidden><p></p><a href="{{ business.wa_base }}" target="_blank" rel="noopener noreferrer">Open WhatsApp again {{ direction('arrow-up-right') }}</a></div>
+    <noscript><p>Call <a href="{{ business.tel }}">{{ business.phone }}</a> or <a href="{{ whatsapp() }}">open WhatsApp directly</a> to request a visit.</p></noscript>
+  </form>
+</div>

@@ -1,0 +1,56 @@
+{% from "components/ui.html" import icon, button, photo, logo, eyebrow, direction %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+  <meta name="theme-color" content="#071D49">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ business.name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="{{ business.site_url }}/static/images/branding/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chennai Mobile X-Ray, Professional Healthcare on the Go">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ business.site_url }}/static/images/branding/social.jpg">
+  <link rel="icon" href="/static/images/branding/favicon.png" type="image/png">
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/css/site.min.css?v=2">
+  {% block page_head %}{% endblock %}
+  {% if not noindex %}<script type="application/ld+json">{{ data_schema|tojson }}</script>{% endif %}
+  <script defer src="/static/vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="/static/js/site.min.js?v=2"></script>
+  {% if path != '/privacy-policy' and path != '/terms' and not noindex %}
+  <script defer src="/static/vendor/gsap.min.js"></script>
+  <script defer src="/static/vendor/ScrollTrigger.min.js"></script>
+  {% if path == '/' %}<script defer src="/static/vendor/SplitText.min.js"></script>{% endif %}
+  <script defer src="/static/vendor/lenis.min.js"></script>
+  <script defer src="/static/js/animations.min.js"></script>
+  {% endif %}
+</head>
+<body{% if path == '/' %} class="home-page"{% endif %}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "components/header.html" %}
+  <main id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "components/footer.html" %}
+  {% include "components/whatsapp-button.html" %}
+  {% include "components/mobile-action-bar.html" %}
+  {% block page_overlays %}{% endblock %}
+  {% if analytics_token and not noindex %}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ {"token": analytics_token}|tojson }}'></script>
+  {% endif %}
+</body>
+</html>

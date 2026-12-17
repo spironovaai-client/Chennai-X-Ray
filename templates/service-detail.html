@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set home = selected_service.id == 'home-x-ray' %}
+{% set heading = selected_service.title ~ ' in Chennai.' %}
+{% set intro = selected_service.description %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell split-layout">
+  <figure class="media-figure">{{ photo(selected_service.image, image_alts[selected_service.image]) }}<figcaption>Illustrative image</figcaption></figure>
+  <div>
+    {{ eyebrow('Doorstep diagnostic imaging') }}
+    {% if home %}
+    <h2>Plan a visit around the patient’s needs.</h2>
+    <p>Home imaging may suit patients who find travel difficult, including older adults, people with mobility difficulties and patients recovering from surgery.</p>
+    <ul class="check-list"><li>{{ icon('circle-check',18) }} Share the examination requested by your clinician.</li><li>{{ icon('circle-check',18) }} Tell us the patient’s locality and preferred time.</li><li>{{ icon('circle-check',18) }} Ask about positioning or mobility needs before the visit.</li></ul>
+    {% else %}
+    <h2>Digital imaging with a portable setup.</h2>
+    <p>Portable digital equipment supports selected examinations in suitable homes and care settings. The team checks the examination, patient condition and available space before confirming the visit.</p>
+    <ul class="check-list"><li>{{ icon('circle-check',18) }} Portable equipment for suitable examinations.</li><li>{{ icon('circle-check',18) }} Digital image capture and transfer.</li><li>{{ icon('circle-check',18) }} Image or report delivery as agreed during confirmation.</li></ul>
+    {% endif %}
+    <div class="actions">{{ button('/book-appointment?service=' ~ (selected_service.title|urlencode) ~ '#booking-form','Request This Service','calendar-days',forward=true) }}{{ button(business.tel,'Call Us','phone','outline') }}</div>
+  </div>
+</div></section>
+<section class="section section--light"><div class="shell"><div class="section-heading">{{ eyebrow('What to expect') }}<h2>From enquiry to digital delivery.</h2></div>{% include 'components/timeline.html' %}</div></section>
+{% include 'components/final-cta.html' %}
+{% endblock %}

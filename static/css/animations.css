@@ -1,0 +1,15 @@
+@keyframes wa-pulse{0%,100%{box-shadow:0 6px 20px #072e2544,0 0 0 0 #25d36630}58%{box-shadow:0 6px 20px #072e2544,0 0 0 10px #25d36600}}
+@keyframes scan{0%,100%{transform:translateY(26%);opacity:0}22%,73%{opacity:.5}84%{transform:translateY(440%);opacity:0}}
+@keyframes details-in{from{opacity:.5;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes gallery-in{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .floating-wa{animation:wa-pulse 3.5s ease-out 3}
+  .faq-item[open] .faq-answer{animation:details-in .25s ease both}
+  .gallery-card:not([hidden]){animation:gallery-in .25s ease both}
+  .site-photo img{transition:scale .32s}
+  .service-card:hover .site-photo img,.gallery-card:hover .site-photo img{scale:1.025}
+  .equipment-figure .site-photo::after{inset:0 0 auto;height:20%;border:0;border-bottom:1px solid var(--cyan);background:linear-gradient(transparent,#36c5f01e);animation:scan 6s 3}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'Home X-rays across Chennai.' %}
+{% set intro = 'Check whether we can visit your home or care setting. Appointments depend on the requested examination, location and availability.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell">{% include 'components/areas.html' %}</div></section>
+<section class="section section--light"><div class="shell prose">
+<h2>Have a different Chennai locality in mind?</h2><p>Choose “Other areas across Chennai” and share your pincode, or call our team to discuss your location. When requesting an appointment, mention your locality and the requested examination.</p>{{ button('/book-appointment','Send an Appointment Request','calendar-days') }}
+</div></section>
+{% include 'components/final-cta.html' %}
+{% endblock %}

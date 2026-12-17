@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set heading = 'We are here to help you.' %}
+{% set intro = 'Speak with our team about your home X-ray appointment, service location or digital image delivery.' %}
+{% include 'components/page-intro.html' %}
+<section class="section"><div class="shell contact-grid">
+  {% for symbol, label, text, href in [('phone','Call Us',business.phone,business.tel),('whatsapp','WhatsApp Us',business.phone,whatsapp()),('map-pin','Service Location',business.location,'/service-areas'),('clock','Availability','24/7 requests, subject to confirmation','')] %}
+  <article class="feature-card"><span class="icon-tile">{{ icon(symbol,24) }}</span><h2>{{ label }}</h2>{% if href %}<a class="text-link" href="{{ href }}">{{ text }}{% if symbol != 'phone' %} {{ direction('arrow-up-right' if symbol == 'whatsapp' else 'arrow-right') }}{% endif %}</a>{% else %}<p>{{ text }}</p>{% endif %}</article>
+  {% endfor %}
+</div></section>
+{% include 'components/booking-section.html' %}
+<section class="section"><div class="shell">{% include 'components/areas.html' %}</div></section>
+<section class="section section--light"><div class="shell faq-layout">
+<div><h2>Contact and bookings</h2><p>{{ disclaimer }}</p><p>If you are experiencing a medical emergency, seek immediate emergency medical care.</p></div>
+{% set questions = [faq[2], faq[6], faq[7], faq[9]] %}{% include 'components/faq-list.html' %}
+</div></section>
+{% endblock %}

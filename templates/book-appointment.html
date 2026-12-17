@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set dedicated = true %}
+{% include 'components/booking-section.html' %}
+<section class="section"><div class="shell"><div class="section-heading">{{ eyebrow('After you send your request') }}<h2>How your appointment works.</h2></div>{% include 'components/timeline.html' %}</div></section>
+{% endblock %}
