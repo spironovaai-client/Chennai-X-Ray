@@ -1050,6 +1050,41 @@
   border-color: #aacfe6;
 }
 
+.home-instagram {
+  margin-bottom: clamp(28px, 4vw, 54px);
+}
+
+.home-instagram__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px clamp(12px, 2vw, 24px);
+  padding: clamp(16px, 2.8vw, 30px);
+  border: 1px solid var(--home-border);
+  border-radius: var(--home-radius);
+  background: linear-gradient(115deg, var(--home-light), var(--ice));
+}
+
+.home-instagram__card .icon-tile {
+  background: var(--white);
+  color: var(--home-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-instagram__card h2 {
+  margin: 0 0 4px;
+  color: var(--home-ink);
+  font-size: clamp(1.18rem, 2.3vw, 1.72rem);
+}
+
+.home-instagram__card p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: .91rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .home-closing {
   padding-top: 0;
 }
@@ -1391,6 +1426,14 @@
   .home-booking .field-grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 10px;
+  }
+
+  .home-instagram__card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .home-instagram__card .button {
+    grid-column: 1 / -1;
   }
 
   .home-closing__panel {

@@ -5,7 +5,7 @@
 
 {% block page_head %}
 <link rel="preload" as="image" type="image/avif" imagesrcset="{{ photo_srcset(hero_asset, 'avif', medium=true) }}" imagesizes="{{ hero_sizes }}" fetchpriority="high">
-<link rel="stylesheet" href="/static/css/home.min.css?v=3">
+<link rel="stylesheet" href="/static/css/home.min.css?v=4">
 <script defer src="/static/js/home-intro.min.js?v=3"></script>
 {% endblock %}
 
@@ -129,6 +129,21 @@
     </div>
     {% set questions = [faq[0], faq[3], faq[6], faq[5], faq[7]] %}
     {% include 'components/faq-list.html' %}
+  </div>
+</section>
+
+<section class="home-instagram" aria-labelledby="home-instagram-title">
+  <div class="shell">
+    <div class="home-instagram__card" data-reveal>
+      <span class="icon-tile">{{ icon('instagram', 25) }}</span>
+      <div>
+        <h2 id="home-instagram-title">Follow {{ business.name }}</h2>
+        <p>@{{ business.instagram_handle }}</p>
+      </div>
+      <a class="button button--outline" href="{{ business.instagram_url }}">
+        <span>Open Instagram</span>{{ direction('arrow-up-right') }}
+      </a>
+    </div>
   </div>
 </section>
 

@@ -38,6 +38,7 @@ if not re.fullmatch(r"[1-9][0-9]{7,14}", business["whatsapp"]):
 
 business["tel"] = f"tel:{phone}"
 business["wa_base"] = f'https://wa.me/{business["whatsapp"]}'
+business["instagram_url"] = f'https://www.instagram.com/{business["instagram_handle"]}/'
 business["site_url"] = SITE_URL
 business["short_phone"] = business["phone"].removeprefix("+91 ")
 PRODUCTION = os.getenv("APP_ENV") == "production"

@@ -221,6 +221,7 @@ textarea.form-control{resize:vertical}
 .footer-grid li a{display:inline-flex;align-items:center;gap:8px}
 .footer-contact .icon{color:#79d8f8;margin-right:5px}
 .footer-contact li a .icon{margin:0}
+.footer-instagram{min-height:44px;overflow-wrap:anywhere}
 .footer-disclaimer{border-top:1px solid #b8d8ee28;padding-top:14px;margin:0 0 14px;font-size:.77rem!important}
 .footer-bottom{border-top:1px solid #b8d8ee28;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:15px 0;gap:14px;font-size:.76rem;color:#d0e1f4}
 .footer-bottom>div{display:flex;gap:14px;flex-wrap:wrap}
