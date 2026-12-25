@@ -32,6 +32,9 @@
       for (const card of cards) card.hidden = filter !== "all" && card.dataset.category !== filter;
     });
   });
+  if (location.hash === "#sample-x-rays") {
+    gallery.querySelector('[data-filter="sample"]').click();
+  }
 
   for (const card of cards) {
     const link = card.querySelector("a");

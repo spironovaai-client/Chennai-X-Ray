@@ -16,6 +16,7 @@
     <h2>Digital imaging with a portable setup.</h2>
     <p>Portable digital equipment supports selected examinations in suitable homes and care settings. The team checks the examination, patient condition and available space before confirming the visit.</p>
     <ul class="check-list"><li>{{ icon('circle-check',18) }} Portable equipment for suitable examinations.</li><li>{{ icon('circle-check',18) }} Digital image capture and transfer.</li><li>{{ icon('circle-check',18) }} Image or report delivery as agreed during confirmation.</li></ul>
+    <a href="/gallery#sample-x-rays" class="text-link">View sample X-rays {{ direction() }}</a>
     {% endif %}
     <div class="actions">{{ button('/book-appointment?service=' ~ (selected_service.title|urlencode) ~ '#booking-form','Request This Service','calendar-days',forward=true) }}{{ button(business.tel,'Call Us','phone','outline') }}</div>
   </div>

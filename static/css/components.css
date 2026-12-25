@@ -246,6 +246,9 @@ textarea.form-control{resize:vertical}
 .gallery-card .site-photo{aspect-ratio:1.4}
 .gallery-card:nth-child(2n) .site-photo{aspect-ratio:1.12}
 .gallery-card a>img{width:100%;height:auto}
+.gallery-card--sample a{aspect-ratio:1.43;background:#05070a}
+.gallery-card--sample a>img{display:block;height:100%;object-fit:contain}
+#sample-x-rays{scroll-margin-top:10rem}
 .gallery-card figcaption{padding:12px 15px;color:var(--navy);font-weight:800;font-size:.9rem}
 .gallery-zoom{position:absolute;right:10px;bottom:10px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--white);color:var(--premium)}
 .gallery-card a:focus-visible{outline-offset:-5px!important}

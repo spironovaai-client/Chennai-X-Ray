@@ -20,6 +20,16 @@ def test_cloudflare_export_includes_routes_headers_and_optional_analytics(tmp_pa
     }
     assert 'name="robots" content="noindex"' in (output / "404.html").read_text()
     assert (output / "static/video/home-intro-mobile.mp4").is_file()
+    images = output / "static/images"
+    assert not (images / "Scanner_Image").exists()
+    gallery = (output / "gallery.html").read_text()
+    sample_files = {
+        f"{asset}{suffix}.webp"
+        for category, _, asset, _ in pages.GALLERY if category == "sample"
+        for suffix in ("", "-576")
+    }
+    assert {str(path.relative_to(images)) for path in (images / "xray-samples").iterdir()} == sample_files
+    assert all(f"/static/images/{file}" in gallery for file in sample_files)
     assert not (output / ".env").exists()
     headers = (output / "_headers").read_text()
     assert "https://static.cloudflareinsights.com" in headers

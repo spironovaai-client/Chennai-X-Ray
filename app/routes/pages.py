@@ -25,7 +25,7 @@ PAGES = {
     "/services/portable-digital-x-ray": ("service-detail.html", "Portable Digital X-Ray in Chennai", "Learn about portable digital imaging, visit suitability and digital image delivery for home and care settings in Chennai.", "Portable Digital X-Ray"),
     "/patient-care": ("patient-care.html", "Home X-Ray Patient Care", "Plan doorstep X-ray services for elderly patients, loved ones with mobility difficulties and patients recovering at home.", "Patient Care"),
     "/service-areas": ("service-areas.html", "Chennai Service Areas", "Check home X-ray availability in OMR, ECR, Kelambakkam, Tambaram, Adyar, Parrys, Velachery, Porur and elsewhere in Chennai.", "Service Areas"),
-    "/gallery": ("gallery.html", "Home Radiography Gallery", "Explore illustrative scenes of home radiography, portable digital equipment and patient care, along with the original Chennai Mobile X-Ray branding.", "Gallery"),
+    "/gallery": ("gallery.html", "Home Radiography Gallery", "Explore sample X-rays alongside illustrations of home radiography, portable equipment and patient care.", "Gallery"),
     "/faq": ("faq.html", "Home X-Ray Frequently Asked Questions", "Find answers about home X-ray availability, appointment requests, costs and digital report delivery in Chennai.", "FAQs"),
     "/contact": ("contact.html", "Contact Chennai Mobile X-Ray", "Call or use WhatsApp to reach Chennai Mobile X-Ray about doorstep imaging, availability and appointments in Chennai.", "Contact"),
     "/book-appointment": ("book-appointment.html", "Book a Home X-Ray in Chennai", "Prepare a WhatsApp appointment request for Chennai Mobile X-Ray. Our team confirms availability and visit details with you.", "Book an X-Ray"),
@@ -49,6 +49,17 @@ GALLERY = [
     ("digital", "Digital Imaging Technology", "svg/digital-detector.svg", "Illustration of a flat digital imaging detector"),
     ("care", "Care During Recovery", "services/recovery", "Illustration of a home nurse adjusting a pillow for a patient"),
     ("mobile", "Mobile X-Ray Services", None, "Original Chennai Mobile X-Ray logo featuring a mobile X-ray van"),
+    ("sample", "Hand and wrist X-ray", "xray-samples/wrist", "Three views of the hand and wrist in an X-ray image"),
+    ("sample", "Knee X-ray", "xray-samples/knee", "Front and side X-ray views of the knee"),
+    ("sample", "Lower spine X-ray", "xray-samples/lumbar-spine", "Front and side X-ray views of the lower spine"),
+    ("sample", "Cervical spine X-ray", "xray-samples/cervical-spine", "Front and side X-ray views of the neck vertebrae"),
+    ("sample", "Pelvis and lower spine X-ray", "xray-samples/pelvis-and-spine", "X-ray showing the pelvis from the front and the lower spine from the side"),
+    ("sample", "Pelvis X-ray", "xray-samples/pelvis-front", "Front-view X-ray of the pelvis and upper thigh bones"),
+    ("sample", "Pelvis and both hips X-ray", "xray-samples/pelvis-bilateral", "Front-view X-ray showing both hip joints and the pelvis"),
+    ("sample", "Left hip X-ray", "xray-samples/hip-left", "Two X-ray views of the left hip"),
+    ("sample", "Right hip X-ray", "xray-samples/hip-right", "Two X-ray views of the right hip"),
+    ("sample", "Hip X-ray with surgical hardware", "xray-samples/hip-follow-up", "Two X-ray views of the hip with a metal rod and screws"),
+    ("sample", "Femur X-ray with surgical hardware", "xray-samples/femur", "Two X-ray views of the thigh bone with a metal plate and screws"),
 ]
 IMAGE_ALTS = {item[2]: item[3] for item in GALLERY if item[2]}
 BOOK_SERVICES = [service["title"] for service in SERVICES[:6]] + ["Other Enquiry"]
